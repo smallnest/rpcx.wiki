@@ -26,9 +26,24 @@ rpcx contains three roles : RPC Server，RPC Client and Registry (optional).
 * Client queries service list and select a server from server list returned from Registry.
 * When a Server is down, Registry can remove this server and then client can remove it too.
 
-![](https://raw.githubusercontent.com/smallnest/rpcx/master/_documents/images/component.png)
+![](https://raw.githubusercontent.com/smallnest/rpcx/master/_documents/images/architecture1.png)
 
 So far rpcx support zookeeper, etcd as Registry，Consul support is experimental。
+
+Registry is optional. If you don't need a registry, The architecture becomes:
+![](https://raw.githubusercontent.com/smallnest/rpcx/master/_documents/images/architecture2.png)
+
+Even you can implement a simple end-toend architecture just like the below:
+![](https://raw.githubusercontent.com/smallnest/rpcx/master/_documents/images/architecture3.png)
+
+### Message
+Client sends requests to Server. Requests contains ServiceMethod, Seq and Argument.
+![](https://raw.githubusercontent.com/smallnest/rpcx/master/_documents/images/request.png)
+
+Server receives requests and parses them. It calls the service according to ServiceMethod and Argument in requests.
+And It returns a response which contains ServiceMethod, Seq, Error and Result.
+
+![](https://raw.githubusercontent.com/smallnest/rpcx/master/_documents/images/response.png)
 
 ### How to implemenmt a server
 
