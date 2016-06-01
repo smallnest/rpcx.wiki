@@ -1,11 +1,123 @@
 rpcx Quick Start
 
-## What is rpcx
+### What is rpcx
+rpcx is a distributed RPC framework like [Alibaba Dubbo](http://dubbo.io/) and [Weibo Motan](https://github.com/weibocom/motan). It is developed based on Go net/rpc and provides extra governance features.
 
-## Features
+Although those Go RPC frameworks work well, but their function is relatively simple and only implement end-to end communications. Some product features of service management functions are lack, such as service discovery, Load balancing, fault tolerance. 
 
-## Architecture
+rpcx is a distributed、plugable RPC framework with governance (service discovery、load balancer、fault tolerance、monitor, etc.).
 
-## How to implemenmt a server
+### Features
 
-## How to implement a client
+* bases on net/rpc. a Go net/prc project can be converted rpcx project whit few changes.
+* Plugable. Features are implemented by Plugins such as service discovery.
+* Commnuicates with TCP long connections.
+* support many codec. for example, Gob、Json、MessagePack、gencode、ProtoBuf等
+* Service dicovery. support ZooKeeper、Etcd.
+* Fault tolerance：Failover、Failfast、Failtry
+* Load banlancer：support randomSelecter, RoundRobin, consistent hash etc.
+* scalable
+* Other: metrics、log
+* Authorization
+
+### Architecture
+rpcx contains three roles : RPC Server，RPC Client and Registry (optional).
+* Server registers services on Registry
+* Client queries service list and select a server from server list returned from Registry.
+* When a Server is down, Registry can remove this server and then client can remove it too.
+
+![](https://raw.githubusercontent.com/smallnest/rpcx/master/_documents/images/component.png)
+
+So far rpcx support zookeeper, etcd as Registry，Consul support is experimental。
+
+### How to implemenmt a server
+
+```go
+package main
+
+import (
+	"time"
+
+	"github.com/rcrowley/go-metrics"
+	"github.com/smallnest/rpcx"
+	"github.com/smallnest/rpcx/plugin"
+)
+
+type Args struct {
+	A int `msg:"a"`
+	B int `msg:"b"`
+}
+
+type Reply struct {
+	C int `msg:"c"`
+}
+
+type Arith int
+
+func (t *Arith) Mul(args *Args, reply *Reply) error {
+	reply.C = args.A * args.B
+	return nil
+}
+
+func (t *Arith) Error(args *Args, reply *Reply) error {
+	panic("ERROR")
+}
+
+func main() {
+	server := rpcx.NewServer()
+	plugin := &plugin.ZooKeeperRegisterPlugin{
+		ServiceAddress:   "tcp@127.0.0.1:8972",
+		ZooKeeperServers: []string{"127.0.0.1:2181"},
+		BasePath:         "/rpcx",
+		Metrics:          metrics.NewRegistry(),
+		Services:         make([]string, 1),
+		UpdateInterval:   time.Minute,
+	}
+	plugin.Start()
+	server.PluginContainer.Add(plugin)
+	server.RegisterName("Arith", new(Arith))
+	server.Serve("tcp", "127.0.0.1:8972")
+}
+```
+### How to implement a client
+```go
+package main
+
+import (
+	"fmt"
+	"time"
+
+	"github.com/smallnest/rpcx"
+	"github.com/smallnest/rpcx/clientselector"
+)
+
+type Args struct {
+	A int `msg:"a"`
+	B int `msg:"b"`
+}
+
+type Reply struct {
+	C int `msg:"c"`
+}
+
+func main() {
+	//basePath = "/rpcx/" + serviceName
+	s := clientselector.NewZooKeeperClientSelector([]string{"127.0.0.1:2181"}, "/rpcx/Arith", 2*time.Minute, rpcx.RandomSelect, time.Minute)
+	client := rpcx.NewClient(s)
+
+	args := &Args{7, 8}
+	var reply Reply
+
+	for i := 0; i < 1000; i++ {
+		err := client.Call("Arith.Mul", args, &reply)
+		if err != nil {
+			fmt.Printf("error for Arith: %d*%d, %v \n", args.A, args.B, err)
+		} else {
+			fmt.Printf("Arith: %d*%d=%d \n", args.A, args.B, reply.C)
+		}
+	}
+
+	client.Close()
+}
+
+```
