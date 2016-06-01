@@ -64,43 +64,16 @@ Thrift、gRPC、Hessian、Hprose are RPC framework of cross-language calls.
 
 rpcx is a RPC framework of service governance.
 
+## Guide
+* [Quick Start](QuickStart)
+
 ## Features
+* [Authorization](Authorization)
+* Registry
+* Plugins
+* Codec
+* Fault tolerance
+* Load banlancer
 
-[more features](feature)
-
-
-* bases on net/rpc. a Go net/prc project can be converted rpcx project whit few changes.
-* Plugable. Features are implemented by Plugins such as service discovery.
-* Commnuicates with TCP long connections.
-* support many codec. for example, Gob、Json、MessagePack、gencode、ProtoBuf等
-* Service dicovery. support ZooKeeper、Etcd.
-* Fault tolerance：Failover、Failfast、Failtry
-* Load banlancer：support randomSelecter, RoundRobin, consistent hash etc.
-* scalable
-* Other: metrics、log
-* Authorization
-
-## Architecture
-rpcx contains three roles : RPC Server，RPC Client and Registry.
-* Server registers services on Registry
-* Client queries service list and select a server from server list returned from Registry.
-* When a Server is down, Registry can remove this server and then client can remove it too.
-
-![](https://raw.githubusercontent.com/smallnest/rpcx/master/_documents/images/component.png)
-
-So far rpcx support zookeeper, etcd as Registry，Consul support is developing。
-
-## Benchmark
-
-```
-[root@localhost rpcx]# go test -bench . -test.benchmem
-PASS
-BenchmarkNetRPC_gob-16            100000             18742 ns/op             321 B/op          9 allocs/op
-BenchmarkNetRPC_jsonrpc-16        100000             21360 ns/op            1170 B/op         31 allocs/op
-BenchmarkNetRPC_msgp-16           100000             18617 ns/op             776 B/op         35 allocs/op
-BenchmarkRPCX_gob-16              100000             18718 ns/op             320 B/op          9 allocs/op
-BenchmarkRPCX_json-16             100000             21238 ns/op            1170 B/op         31 allocs/op
-BenchmarkRPCX_msgp-16             100000             18635 ns/op             776 B/op         35 allocs/op
-BenchmarkRPCX_gencodec-16         100000             18454 ns/op            4485 B/op         17 allocs/op
-BenchmarkRPCX_protobuf-16         100000             17234 ns/op             733 B/op         13 allocs/op
-```
+## Examples
+* [End-to-End](Examples)
