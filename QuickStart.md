@@ -9,16 +9,16 @@ rpcx is a distributed、plugable RPC framework with governance (service discover
 
 ### Features
 
-* bases on net/rpc. a Go net/prc project can be converted rpcx project whit few changes.
-* Plugable. Features are implemented by Plugins such as service discovery.
-* Commnuicates with TCP long connections.
-* support many codec. for example, Gob、Json、MessagePack、gencode、ProtoBuf等
-* Service dicovery. support ZooKeeper、Etcd.
-* Fault tolerance：Failover、Failfast、Failtry
-* Load banlancer：support randomSelecter, RoundRobin, consistent hash etc.
-* scalable
-* Other: metrics、log
-* Authorization
+* **bases on net/rpc**. a Go net/prc project can be converted rpcx project whit few changes.
+* **Plugable**. Features are implemented by Plugins such as service discovery.
+* Commnuicates with **TCP/HTTP** long connections.
+* support **many codec**. for example, Gob、Json、MessagePack、gencode、ProtoBuf等
+* **Service dicovery**. support ZooKeeper、Etcd.
+* **Fault tolerance**：Failover、Failfast、Failtry
+* **Load banlancer**：support randomSelecter, RoundRobin, consistent hash etc.
+* **Scalable**
+* Other: **metrics、log**
+* **Authorization**
 
 ### Architecture
 rpcx contains three roles : RPC Server，RPC Client and Registry (optional).
