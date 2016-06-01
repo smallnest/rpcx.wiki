@@ -1,3 +1,6 @@
+### Guide
+* [Quick Start](QuickStart)
+
 ### Features
 * [Authorization](Authorization)
 
