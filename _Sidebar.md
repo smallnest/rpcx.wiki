@@ -13,4 +13,4 @@
 * [End-to-End](Examples)
 
 ### Performance
-* [rpcx and gRPC](rpcx_grpc)
+* [rpcx and gRPC](benchmark-comparison-of-rpcx-and-gRPC)
