@@ -14,3 +14,4 @@
 
 ### Performance
 * [rpcx and gRPC](benchmark-comparison-of-rpcx-and-gRPC)
+* [rpcx and hprose](RPCX-and-HPROSE)
