@@ -1,6 +1,6 @@
 ### Guide
 * [Quick Start](QuickStart)
-
+* [FAQ](FAQ)
 ### Features
 * [Authorization](Authorization)
 * Registry
