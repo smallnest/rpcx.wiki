@@ -1,5 +1,3 @@
-rpcx FAQ
-
 * [General](#general)
     - [What is rpcx?](#general_01)
     - [How does rpcx compare against other distributed RPC framework?](#general_02)
