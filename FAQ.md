@@ -6,6 +6,7 @@
     - [What is the performance impact of rpcx?](#general_05)
     - [What service discovery/register system is supported by the current rpcx?](#general_06)
     - [Does it have its dashboard ?](#general_07)
+    - [Why can I not download some dependecies?](#general_08)
 
 ## General
 
@@ -28,4 +29,6 @@ the current rpcx supports etcd(v2, v3), zookeeper, consul etc.
 ### <a name="general_07"></a>Does it have its dashboard ?</h3>
 Yes. rpcx has rpcx-ui to manage backend-service nodes.
 
+### <a name="general_08"></a>Why can I not download some dependecies?</h3>
+For users in China, google.com and some other websites can not be visited behind GFW. You can use `go get -u -v github.com/smallnest/rpcx/...` to get/update rpcx and it shows what deps can not be download. You can use VPN to download. For some deps such as  "golang.org/x/", you can found them in github.com/golang. You can `git clone` them
 
