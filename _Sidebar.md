@@ -1,6 +1,7 @@
 ### Guide
 * [Quick Start](QuickStart)
 * [FAQ](FAQ)
+* [BuildTags](BuildTags)
 ### Features
 * [Authorization](Authorization)
 * Registry
