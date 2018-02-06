@@ -1,5 +1,12 @@
 为了避免引入不必要的库， rpcx采用了 Go `条件编译` 的特性， 你可以只引入必要的特性。 比如你只使用 etcd 作为注册中心的时候， 你不希望引入 consul、zookeeper相关的库，你需要在 Go BuildTags中指定 etcd。
 
+如果不指定 `tags`,可能会出现下面的错误。
+
+```
+.server.go:37:8: undefined: serverplugin.ConsulRegisterPlugin
+```
+
+
 ## Build Tags
 
 build tag 也叫做 [Build Constraints](https://golang.org/pkg/go/build/#hdr-Build_Constraints)， Go文档中已经详细介绍了，不熟悉的同学应该先阅读一下官方文档，学习相关的基础知识。
