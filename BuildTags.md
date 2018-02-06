@@ -24,6 +24,12 @@ Go 的工具文档中介绍了 `tags`参数:
 
 加上 `-tags "tag1 tag2 tag3"` 参数。
 
+比如:
+
+```
+go build -tags "reuseport quic kcp zookeeper etcd consul ping" .
+```
+
 ## rpcx支持的tags
 
 - reuseport 
