@@ -14,7 +14,7 @@ some other companies still use it and maintained their branches.
 > There are 3,000,000,000 calls for 2,000+ services per day, 
 > and it has been widely used in various member sites of Alibaba Group.
 
-Motan is open source now by Weibo. As Zhang Lei said, he is current main developer of Motan:
+Motan is open source now by Weibo. As Zhang Lei said, who is the current main developer of Motan:
 
 > Motan started in 2013. There are 100 billion calls for hundreds of service callsevery day.
 
