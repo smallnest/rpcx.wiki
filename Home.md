@@ -3,7 +3,7 @@ rpcx is a distributed RPC framework like [Alibaba Dubbo](http://dubbo.io/) and [
 It is developed based on Go net/rpc and provides extra governance features.
 
 
-When we talk about RPC frameworks, Dubbo is first framework we should introduced, and there is also Dubbox mantained by dangdang.
+When we talk about RPC frameworks, Dubbo is the first framework we should introduced in China, and there is also a forked Dubbox mantained by dangdang.
 Dubbo has been widely used in e-commerce companies in China, for example, Alibaba, Jingdong and Dangdang.
 
 Though Dubbo has still used Spring 2.5.6.SEC03 and seems has not been supported by Alibaba no longer, 
